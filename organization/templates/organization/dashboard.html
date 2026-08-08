@@ -1,0 +1,11 @@
+<h1>Welcome {{ org.organization_name }}</h1>
+
+<p>Status: {{ org.status }}</p>
+
+{% if org.status == "Pending" %}
+    <p>Your account is under review</p>
+{% elif org.status == "Verified" %}
+    <p>You can now upload documents</p>
+{% else %}
+    <p>Access denied</p>
+{% endif %}

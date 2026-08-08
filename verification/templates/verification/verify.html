@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustX Verification</title>
+</head>
+<body>
+
+<h1>TrustX Verification Portal</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="trustx_id"
+        placeholder="Enter TrustX ID">
+
+    <button type="submit">
+        Verify
+    </button>
+
+</form>
+
+<hr>
+
+{% if document %}
+
+<h2>Document Found</h2>
+
+<p><b>TrustX ID:</b> {{ document.trustx_id }}</p>
+
+<p><b>Title:</b> {{ document.title }}</p>
+
+<p><b>Status:</b> {{ document.status }}</p>
+<p>
+<b>Integrity:</b>
+
+{% if integrity %}
+✅ Genuine
+{% else %}
+❌ Tampered
+{% endif %}
+
+</p>
+<p><b>Organization:</b>
+{{ document.organization.organization_name }}</p>
+
+<p><b>Chain Index:</b>
+{{ document.chain_index }}</p>
+
+{% endif %}
+
+</body>
+</html>

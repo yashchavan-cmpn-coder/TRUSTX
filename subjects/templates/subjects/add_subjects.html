@@ -1,0 +1,21 @@
+<h2>Add Subject</h2>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if form.errors %}
+        <div style="color:red">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <button type="submit">
+        Add Subject
+    </button>
+</form>
